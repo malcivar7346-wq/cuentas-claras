@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cuentas Claras | Divide gastos en grupo</title>
+  <meta name="description" content="Registra los gastos de un grupo y calcula quién le paga a quién.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23134e4a'/><path d='M9 12h14M9 20h14' stroke='%23fcd34d' stroke-width='4'/></svg>">
+  <link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Cuentas Claras</h1>
+      <p>Anota quién pagó qué y mira quién le debe a quién.</p>
+    </div>
+    <div class="acciones">
+      <button type="button" class="claro" id="ejemplo">Cargar ejemplo</button>
+      <button type="button" class="claro" id="compartir">Copiar enlace</button>
+      <button type="button" class="claro" id="limpiar">Empezar de nuevo</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="columna">
+      <section aria-labelledby="t-personas">
+        <h2 id="t-personas">Personas</h2>
+        <form id="f-persona" class="fila">
+          <label class="crece">Nombre
+            <input id="nombre" maxlength="30" autocomplete="off" required>
+          </label>
+          <button>Agregar</button>
+        </form>
+        <ul id="personas" class="fichas"></ul>
+      </section>
+
+      <section aria-labelledby="t-gastos">
+        <h2 id="t-gastos">Gastos</h2>
+        <form id="f-gasto">
+          <div class="fila">
+            <label class="crece">¿En qué se gastó?
+              <input id="concepto" maxlength="40" autocomplete="off" required>
+            </label>
+            <label class="corto">Monto ($)
+              <input id="monto" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" required>
+            </label>
+            <label class="medio">Pagó
+              <select id="pagador" required></select>
+            </label>
+          </div>
+          <fieldset>
+            <legend>Se divide entre</legend>
+            <div id="entre" class="fichas"></div>
+          </fieldset>
+          <button id="b-gasto">Agregar gasto</button>
+        </form>
+        <ul id="gastos" class="gastos"></ul>
+      </section>
+    </div>
+
+    <aside aria-labelledby="t-resultado">
+      <div class="recibo">
+        <h2 id="t-resultado">Resultado</h2>
+        <div id="resultado" aria-live="polite"></div>
+      </div>
+      <button type="button" id="calcular" class="principal">Calcular cuentas</button>
+      <p id="aviso" role="status"></p>
+    </aside>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
