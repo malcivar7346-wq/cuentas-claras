@@ -1,0 +1,11 @@
+{
+  "name": "cuentas-claras",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplicación web para dividir gastos en grupo",
+  "type": "module",
+  "scripts": {
+    "local": "node local/servidor.js",
+    "test": "node --test pruebas/calculo.test.js"
+  }
+}
