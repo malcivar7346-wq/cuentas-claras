@@ -2,6 +2,8 @@
 
 Aplicación web (SaaS) para dividir gastos en grupo. La interfaz está en `public/` y el cálculo se hace en una función serverless, `api/calcular.js`. No usa dependencias externas ni necesita claves.
 
+**Abrir la aplicación:** https://cuentas-claras-eight-iota.vercel.app
+
 ## Probar en la computadora
 
 Requiere Node.js 20 o superior.
@@ -13,13 +15,7 @@ npm test         # ejecuta las pruebas
 
 ## Publicar en Vercel
 
-1. En GitHub, crea un repositorio nuevo llamado `cuentas-claras`.
-2. En el repositorio vacío, elige **uploading an existing file** y arrastra **el contenido** de esta carpeta. `package.json`, `api`, `lib` y `public` deben quedar en la raíz. Confirma con **Commit changes**.
-3. Entra a https://vercel.com con tu cuenta de GitHub, elige **Add New > Project** e importa el repositorio.
-4. Deja **Framework Preset** en **Other**, no cambies nada más y pulsa **Deploy**.
-5. Abre el dominio que te asigna Vercel, pulsa **Cargar ejemplo** y luego **Calcular cuentas**. El recibo debe decir "Calculado en la nube de Vercel".
-
-Comprueba el enlace en una ventana de incógnito: tu profesor debe poder abrirlo sin iniciar sesión.
+Se puede importar este repositorio desde Vercel (Framework Preset: Other) o subir el proyecto en un ZIP en https://vercel.com/drop. No hace falta configurar nada más.
 
 ## Archivos
 
